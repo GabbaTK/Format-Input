@@ -1,3 +1,5 @@
+spec.md
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -167,6 +169,7 @@ conda-meta/
 .spyproject
 
 # Rope project settings
+
 .ropeproject
 
 # mkdocs/Zensical documentation
