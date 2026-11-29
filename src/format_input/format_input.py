@@ -1,8 +1,8 @@
 import typing
 import re
 import sys
-from helpers import *
-from handlers import *
+from .helpers import *
+from .handlers import *
 from collections import deque
 
 NAME_PREFIX = r"(?<![a-z_:])[a-z_]+:"
@@ -41,8 +41,11 @@ def format_input(spec: str, stream: typing.TextIO | None = None, named_variables
         for m in RE_LINE_MATCH.finditer(line):
            
             match (m.lastgroup):
+                case "named_type_greedy": ret = handle_named_type_greedy(m.group(), inp_queue)
                 case "type_greedy": ret = handle_type_greedy(inp_queue)
+                case "named_type_len_list": ret = handle_named_type_list(m.group(), inp_queue, max_size=int(m.group().split("[", 1)[1][:-1]))
                 case "type_len_list": ret = handle_type_list(m.group(), inp_queue, max_size=int(m.group().split("[", 1)[1][:-1]))
+                case "named_type_list": ret = handle_named_type_list(m.group(), inp_queue, max_size=-1)
                 case "type_list": ret = handle_type_list(m.group(), inp_queue, max_size=-1)
                 case "named_type": ret = handle_named_type(m.group(), inp_queue)
                 case "type": ret = handle_type(m.group(), inp_queue)
