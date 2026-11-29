@@ -149,6 +149,14 @@ class TestABasicDtype(unittest.TestCase):
         source = io.StringIO("10.25 20.5 30.75")
         self.assertEqual(format_input("float float float", source), [10.25, 20.5, 30.75])
 
+    def test_misc(self):
+        source = io.StringIO("Hi\n\nHello")
+        self.assertEqual(format_input("str ; str ; str", source), ["Hi", "", "Hello"])
+
+    def test_misc1(self):
+        source = io.StringIO("3\n\n7")
+        self.assertEqual(format_input("int ; int ; int", source), [3, None, 7])
+
 
 if __name__ == "__main__":
     unittest.main()

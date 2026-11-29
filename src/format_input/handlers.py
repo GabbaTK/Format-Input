@@ -112,19 +112,35 @@ def handle_type_list(dt: str, q: deque[str], max_size = -1) -> list[str] | list[
 
             return output
 
-def handle_named_type(dt: str, q: deque[str]) -> dict[str, str] | dict[str, int] | dict[str, float]:
+def handle_named_type(dt: str, q: deque[str]) -> dict[str, str] | dict[str, int] | dict[str, float] | dict[str, None]:
     inp = q.popleft()
     var, dt = dt.split(":")
 
     match (dt):
         case "str": return {var: str(inp)}
-        case "int": return {var: int(inp)}
-        case "float": return {var: float(inp)}
+        case "int":
+            try:
+                return {var: int(inp)}
+            except ValueError:
+                return {var: None}
+        case "float":
+            try:
+                return {var: float(inp)}
+            except ValueError:
+                return {var: None}
 
-def handle_type(dt: str, q: deque[str]) -> str | int | float:
+def handle_type(dt: str, q: deque[str]) -> str | int | float | None:
     inp = q.popleft()
 
     match (dt):
         case "str": return str(inp)
-        case "int": return int(inp)
-        case "float": return float(inp)
+        case "int":
+            try:
+                return int(inp)
+            except ValueError:
+                return None
+        case "float":
+            try:
+                return float(inp)
+            except ValueError:
+                return None
