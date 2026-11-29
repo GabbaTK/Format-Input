@@ -8,14 +8,14 @@ from collections import deque
 NAME_PREFIX = r"(?<![a-z_:])[a-z_]+:"
 RE_NEW_LINE = re.compile(r";(?![^[\]]*\])")
 RE_LINE_MATCH = re.compile(
-    rf"{NAME_PREFIX}(?P<named_type_greedy>str\*)(?![\w*])"                              #                     t:str*
-    rf"|{NAME_PREFIX}(?P<named_type_len_list>(?:int|float|str)\[[1-9]\d*\])(?![\w\[])"  # n:int[5] f:float[7] t:str[1]
-    rf"|{NAME_PREFIX}(?P<named_type_list>(?:int|str|float)\[\])(?![\w\[])"              # n:int[]  f:float[]  t:str[]
-    rf"|{NAME_PREFIX}(?P<named_type>(?:int|str|float))\b"                               # n:int    f:float    t:str
-    r"|\b(?P<type_greedy>str\*)(?![\w*])"                                               #                       str*
-    r"|\b(?P<type_len_list>(?:int|float|str)\[[1-9]\d*\])(?![\w\[])"                    #   int[5]   float[7]   str[1]
-    r"|\b(?P<type_list>(?:int|str|float)\[\])(?![\w\[])"                                #   int[]    float[]    str[]
-    r"|\b(?P<type>int|str|float)\b"                                                     #   int      float      str
+    rf"{NAME_PREFIX}(?P<named_type_greedy>str\*)(?![\w*])"                               #                     t:str*
+    rf"|{NAME_PREFIX}(?P<named_type_len_list>(?:int|float|str)\[[1-9]\d*\])(?![\w\[])"   # n:int[5] f:float[7] t:str[1]
+    rf"|{NAME_PREFIX}(?P<named_type_list>(?:int|str|float)\[\])(?![\w\[])"               # n:int[]  f:float[]  t:str[]
+    rf"|{NAME_PREFIX}(?P<named_type>(?:int|str|float))\b"                                # n:int    f:float    t:str
+    r"|\b(?P<type_greedy>str\*)(?![\w*])"                                                #                       str*
+    r"|\b(?P<type_len_list>(?:int|float|str)\[[1-9]\d*\])(?![\w\[])"                     #   int[5]   float[7]   str[1]
+    r"|\b(?P<type_list>(?:int|str|float)\[\])(?![\w\[])"                                 #   int[]    float[]    str[]
+    r"|\b(?P<type>int|str|float)\b"                                                      #   int      float      str
 )
 
 
