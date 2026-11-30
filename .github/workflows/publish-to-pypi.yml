@@ -50,3 +50,47 @@ jobs:
         path: dist/
     - name: Publish distribution 📦 to PyPI
       uses: pypa/gh-action-pypi-publish@release/v1
+
+  create-github-release:
+    name: Create GitHub release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs:
+    - publish-to-pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+        persist-credentials: false
+    - name: Download distribution packages
+      uses: actions/download-artifact@v6
+      with:
+        name: python-package-distributions
+        path: dist/
+    - name: Generate release notes
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG_NAME: ${{ github.ref_name }}
+      run: |
+        previous_tag="$(gh release list --limit 1 --json tagName --jq '.[0].tagName // ""')"
+        {
+          echo "## Commit history"
+          if [ -n "$previous_tag" ]; then
+            echo "Changes since \`$previous_tag\`:"
+            git log --format='- `%H` %s' "$previous_tag..$TAG_NAME"
+          else
+            echo "Changes included in this first release:"
+            git log --format='- `%H` %s' "$TAG_NAME"
+          fi
+        } > release-notes.md
+    - name: Create and publish GitHub release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG_NAME: ${{ github.ref_name }}
+      run: >-
+        gh release create "$TAG_NAME" dist/*
+        --title "$TAG_NAME"
+        --notes-file release-notes.md

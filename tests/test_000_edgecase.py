@@ -58,6 +58,22 @@ class Test000Edgecase(unittest.TestCase):
         source = io.StringIO("10 20\r\nred blue\r\n")
         self.assertEqual(format_input("int[2] ; str[2]", source), [[10, 20], ["red", "blue"]])
 
+    def test13(self):
+        source = io.StringIO("42")
+        self.assertEqual(format_input("int ?", source), [42, ""])
+
+    def test14(self):
+        source = io.StringIO("\n")
+        self.assertEqual(format_input("?", source), [""])
+
+    def test15(self):
+        source = io.StringIO("42 left  extra ")
+        self.assertEqual(format_input("int ?", source), [42, "left  extra "])
+
+    def test16(self):
+        source = io.StringIO("42")
+        self.assertEqual(format_input("count:int extra:?", source, named_variables=True), {"count": 42, "extra": ""})
+
 
 if __name__ == "__main__":
     unittest.main()

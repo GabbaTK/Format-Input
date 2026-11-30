@@ -37,6 +37,14 @@ See [USAGE.MD](./USAGE.MD) for all supported types and format specifications.
 
 ## Installation
 
+Install the published package from PyPI:
+
+```bash
+pip install format-input
+```
+
+Or clone the repository and install it manually:
+
 Clone the repository:
 
 ```bash
@@ -44,7 +52,10 @@ git clone https://github.com/GabbaTK/Format-Input.git
 cd Format-Input
 ```
 
-The package is stored in `src/`. To run the test suite from the repository root:
+The package is stored in `src/`.
+
+
+To run the test suite from the repository root:
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v

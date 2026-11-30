@@ -93,6 +93,26 @@ format_input("str*", source)
 # ["alpha beta gamma"]
 ```
 
+## Remaining input
+
+Use `?` to capture all remaining tokens on the current line as one string.
+Unlike `str*`, it captures tokens regardless of their type.
+
+```python
+source = StringIO("42 bonus words")
+format_input("int ?", source)
+# [42, "bonus words"]
+```
+
+If there is no remaining input, `?` returns an empty string. It can also be
+named with the `name:?` syntax:
+
+```python
+source = StringIO("42 bonus words")
+format_input("count:int extra:?", source, named_variables=True)
+# {"count": 42, "extra": "bonus words"}
+```
+
 ## Named values
 
 Prefix a type or list type with a variable name and a colon. Without

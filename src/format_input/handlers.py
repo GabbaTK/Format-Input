@@ -1,6 +1,15 @@
 from collections import deque
 from .helpers import *
 
+def handle_extra(q: deque[str]) -> str:
+    output = []
+
+    while len(q) > 0:
+        output.append(q.popleft())
+
+    return " ".join(output)
+
+
 def handle_type_greedy(q: deque[str]) -> str:
     output = []
 
