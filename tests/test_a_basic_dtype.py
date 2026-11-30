@@ -155,7 +155,8 @@ class TestABasicDtype(unittest.TestCase):
 
     def test_misc1(self):
         source = io.StringIO("3\n\n7")
-        self.assertEqual(format_input("int ; int ; int", source), [3, None, 7])
+        with self.assertRaises(EOFError):
+            format_input("int ; int ; int", source)
 
 
 if __name__ == "__main__":

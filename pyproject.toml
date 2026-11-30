@@ -1,5 +1,5 @@
 [project]
-name = "format_input"
+name = "format-input"
 version = "0.1.0"
 authors = [
   { name="GabbaTK", email="gabiteok+pypi@gmail.com" },

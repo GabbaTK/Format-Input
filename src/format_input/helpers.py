@@ -1,5 +1,9 @@
 import math
 
+def not_empty(val: str):
+    if val == "":
+        raise EOFError("Tried to parse an empty string.")
+
 def is_str(val: str) -> bool:
     return not (is_int(val) or is_float(val))
 

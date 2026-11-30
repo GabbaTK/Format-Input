@@ -21,7 +21,7 @@ RE_LINE_MATCH = re.compile(
 
 def readline(stream: typing.TextIO) -> str:
     line = stream.readline()
-    if line == "": return EOFError
+    #if line == "": raise EOFError()
     return line.rstrip("\r\n")
 
 
@@ -39,16 +39,23 @@ def format_input(spec: str, stream: typing.TextIO | None = None, named_variables
         inp_queue.extend(inps)
 
         for m in RE_LINE_MATCH.finditer(line):
-           
+
+            #if len(inp_queue) == 0: raise EOFError("Tried to parse an empty input queue.")
+
+            if "named" in m.lastgroup: var, dt = m.group().split(":")
+            else:                           dt = m.group()
+
             match (m.lastgroup):
-                case "named_type_greedy": ret = handle_named_type_greedy(m.group(), inp_queue)
-                case "type_greedy": ret = handle_type_greedy(inp_queue)
-                case "named_type_len_list": ret = handle_named_type_list(m.group(), inp_queue, max_size=int(m.group().split("[", 1)[1][:-1]))
-                case "type_len_list": ret = handle_type_list(m.group(), inp_queue, max_size=int(m.group().split("[", 1)[1][:-1]))
-                case "named_type_list": ret = handle_named_type_list(m.group(), inp_queue, max_size=-1)
-                case "type_list": ret = handle_type_list(m.group(), inp_queue, max_size=-1)
-                case "named_type": ret = handle_named_type(m.group(), inp_queue)
-                case "type": ret = handle_type(m.group(), inp_queue)
+                case "named_type_greedy":   ret = handle_type_greedy(inp_queue)
+                case "type_greedy":         ret = handle_type_greedy(inp_queue)
+                case "named_type_len_list": ret = handle_type_list(dt, inp_queue, max_size=int(m.group().split("[", 1)[1][:-1]))
+                case "type_len_list":       ret = handle_type_list(dt, inp_queue, max_size=int(m.group().split("[", 1)[1][:-1]))
+                case "named_type_list":     ret = handle_type_list(dt, inp_queue, max_size=-1)
+                case "type_list":           ret = handle_type_list(dt, inp_queue, max_size=-1)
+                case "named_type":          ret = handle_type(dt, inp_queue)
+                case "type":                ret = handle_type(dt, inp_queue)
+
+            if "named" in m.lastgroup: ret = {var: ret}
 
             if isinstance(ret, dict) and not named_variables:
                 output.extend([ v for v in ret.values() ])
