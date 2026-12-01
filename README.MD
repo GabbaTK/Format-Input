@@ -33,7 +33,7 @@ See [USAGE.MD](./USAGE.MD) for all supported types and format specifications.
 ## Requirements
 
 - Python 3.10 or newer
-- No third-party dependencies
+- `regex` 2026.1.15 or newer
 
 ## Installation
 

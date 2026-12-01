@@ -29,5 +29,6 @@ Current file groups:
 - `test_d_basic_dtype_greedy.py`: greedy string parsing.
 - `test_e_named_dtype.py`: named and unnamed values, lists, and mixed formats.
 - `test_f_extra.py`: the `?` operator, including remaining input after prior values and named/unnamed results.
+- `test_g_groups.py`: bracket groups, nested groups, and groups spanning multiple input lines.
 - `test_mix_abcd.py`: combinations of scalar, list, fixed-length, and greedy formats.
 - `test_000_edgecase.py`: errors and edge cases such as missing input, invalid conversions, and line endings.

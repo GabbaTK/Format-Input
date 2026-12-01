@@ -74,6 +74,54 @@ class Test000Edgecase(unittest.TestCase):
         source = io.StringIO("42")
         self.assertEqual(format_input("count:int extra:?", source, named_variables=True), {"count": 42, "extra": ""})
 
+    def test17(self):
+        source = io.StringIO("")
+        with self.assertRaises(EOFError):
+            format_input("[int]", source)
+
+    def test18(self):
+        source = io.StringIO("42")
+        with self.assertRaises(IndexError):
+            format_input("[int int]", source)
+
+    def test19(self):
+        source = io.StringIO("not-an-int")
+        self.assertEqual(format_input("[int]", source), [[None]])
+
+    def test20(self):
+        source = io.StringIO("nan")
+        self.assertEqual(format_input("[float]", source), [[None]])
+
+    def test21(self):
+        source = io.StringIO("1 2")
+        self.assertEqual(format_input("[int[3]]", source), [[[1, 2]]])
+
+    def test22(self):
+        source = io.StringIO("1 word 2")
+        self.assertEqual(format_input("[int[]]", source), [[[1]]])
+
+    def test23(self):
+        source = io.StringIO("42 extra tokens")
+        self.assertEqual(format_input("[int]", source), [[42]])
+
+    def test24(self):
+        source = io.StringIO("\n")
+        self.assertEqual(format_input("[str]", source), [[""]])
+
+    def test25(self):
+        source = io.StringIO("42\r\nhello\r\n")
+        self.assertEqual(format_input("[int ; str]", source), [[42, "hello"]])
+
+    def test26(self):
+        source = io.StringIO("42")
+        with self.assertRaises(TypeError):
+            format_input("[int]", source, named_variables=True)
+
+    def test27(self):
+        source = io.StringIO("42")
+        with self.assertRaises(TypeError):
+            format_input("[count:int]", source, named_variables=True)
+
 
 if __name__ == "__main__":
     unittest.main()

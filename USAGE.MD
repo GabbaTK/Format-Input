@@ -40,6 +40,23 @@ format_input("str", source)
 # ["Python"]
 ```
 
+## Groups
+
+Wrap a format in `[...]` to collect its parsed values into one nested list.
+Groups can contain multiple types and can be nested. A semicolon inside a group
+reads the next part of the group from the next physical input line.
+
+```python
+source = StringIO("42 hello\n3.5")
+format_input("[int str ; float]", source)
+# [[42, "hello", 3.5]]
+```
+
+Grouping brackets are distinct from list-type brackets: `[int int]` groups two
+values, while `int[2]` reads a fixed-length list of two integers and `int[]`
+reads consecutive integers.
+Groups can also be named via `name:[ ... ]`
+
 ## Integer lists
 
 Use `int[]` to read all consecutive integer tokens on the current line.
@@ -170,7 +187,6 @@ format_input(
 - **`IndexError`**: A scalar type (`int`, `float`, or `str`) tries to read a token after the current line's tokens have already been consumed. For example, `"int int"` with input `"42"` has no token for the second `int`. Numeric lists stop before non-matching tokens and may return fewer values than requested. `?` returns `""` when no tokens remain.
 - **`TypeError`**: `named_variables=True` is used with a format that includes an unnamed value. In dictionary mode, every parsed value must have a name.
 
----
 
 ## Clarifications
 
