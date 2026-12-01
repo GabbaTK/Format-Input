@@ -161,3 +161,53 @@ format_input(
 )
 # [[7, 8], ["red", "blue"], [1.25, 2.5]]
 ```
+
+---
+
+## Exceptions
+
+- **`EOFError`**: A scalar `int` or `float` conversion encounters an empty token, such as when its input line is blank. The parser raises this rather than attempting to convert an empty string. Invalid, non-empty numeric tokens do not raise this exception; they produce `None`.
+- **`IndexError`**: A scalar type (`int`, `float`, or `str`) tries to read a token after the current line's tokens have already been consumed. For example, `"int int"` with input `"42"` has no token for the second `int`. Numeric lists stop before non-matching tokens and may return fewer values than requested. `?` returns `""` when no tokens remain.
+- **`TypeError`**: `named_variables=True` is used with a format that includes an unnamed value. In dictionary mode, every parsed value must have a name.
+
+---
+
+## Clarifications
+
+### What is a token?
+
+A token is a piece of input separated by spaces. For example, the line
+`42 hello` contains two tokens: `42` and `hello`. `int`, `float`, and `str`
+each read one token; `str` reads it as text, even if it looks numeric.
+
+### How is `str*` different from `?`?
+
+`str*` reads consecutive string tokens and stops before a token that looks
+numeric, so another type in the format can read that token. `?` consumes all
+remaining input on the line as one string, including numeric-looking tokens.
+If there is no input left, `?` returns `""`.
+
+```python
+source = StringIO("hello 42")
+format_input("str* int", source)
+# ["hello", 42]
+
+source = StringIO("hello 42")
+format_input("str* ?", source)
+# ["hello", "42"]
+```
+
+### What happens to names when `named_variables=False`?
+
+Names in the spec are only outputted when `named_variables=True`. By default,
+the values are returned in a list in format order, just as if no names were
+specified.
+
+```python
+source = StringIO("42")
+format_input("answer:int", source)
+# [42]
+```
+
+With `named_variables=True`, named values are returned in a dictionary. Every
+value in the format must be named when using this option.
