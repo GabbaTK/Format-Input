@@ -4,7 +4,7 @@ Import `format_input` and pass a format specification together with an optional
 text stream:
 
 ```python
-from io import StringIO
+from io import StringIO # Optional, if using text stream instead of standard input
 from format_input import format_input
 ```
 
@@ -108,9 +108,9 @@ If there is no remaining input, `?` returns an empty string. It can also be
 named with the `name:?` syntax:
 
 ```python
-source = StringIO("42 bonus words")
-format_input("count:int extra:?", source, named_variables=True)
-# {"count": 42, "extra": "bonus words"}
+source = StringIO("42")
+format_input("count:int extra:?", source)
+# [42, ""]
 ```
 
 ## Named values

@@ -80,10 +80,10 @@ jobs:
           echo "## Commit history"
           if [ -n "$previous_tag" ]; then
             echo "Changes since \`$previous_tag\`:"
-            git log --format='- `%H` %s' "$previous_tag..$TAG_NAME"
+            git log --format="- [%H](https://github.com/${GITHUB_REPOSITORY}/commit/%H) %s" "$previous_tag..$TAG_NAME"
           else
             echo "Changes included in this first release:"
-            git log --format='- `%H` %s' "$TAG_NAME"
+            git log --format="- [%H](https://github.com/${GITHUB_REPOSITORY}/commit/%H) %s" "$TAG_NAME"
           fi
         } > release-notes.md
     - name: Create and publish GitHub release

@@ -5,7 +5,7 @@ authors = [
   { name="GabbaTK", email="gabiteok+pypi@gmail.com" },
 ]
 description = "A Python library for dynamically formatting and processing input"
-readme = "README.md"
+readme = "README.MD"
 requires-python = ">=3.10"
 classifiers = [
     "Programming Language :: Python :: 3",
