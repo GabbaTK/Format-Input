@@ -52,10 +52,53 @@ format_input("[int str ; float]", source)
 # [[42, "hello", 3.5]]
 ```
 
-Grouping brackets are distinct from list-type brackets: `[int int]` groups two
+If a group reads only one input line (no `;`) and leaves tokens unread, those
+tokens are passed to the next part of the format or the next iteration of a
+repeated group; they are not cleared automatically. To discard trailing tokens,
+put a `;` at the end of the group, for example `[int ;]`. This applies to
+nested and repeated groups too.
+
+Grouping brackets are distinct from list-type brackets: `[int str]` groups two
 values, while `int[2]` reads a fixed-length list of two integers and `int[]`
 reads consecutive integers.
 Groups can also be named via `name:[ ... ]`
+
+## Repeated groups
+
+Use `count * [ ... ]` to repeat a group. The count can be a fixed integer, read
+from input with `int` or `N`, or taken from a previously named integer value.
+
+```python
+source = StringIO("10 20 30")
+format_input("3 * [int]", source)
+# [[10], [20], [30]]
+
+source = StringIO("3 10 20 30")
+format_input("int * [int]", source)
+# [3, [10], [20], [30]]
+
+source = StringIO("3 10 20 30")
+format_input("N * [int]", source)
+# [[10], [20], [30]]
+
+source = StringIO("3\n10 20 30")
+format_input("count:int ; count * [int]", source)
+# [3, [10], [20], [30]]
+```
+
+`int` reads the repetition count and includes it in the output; `N` reads and
+discards it. A named integer can be reused as the count and remains in the
+output. Repeated groups can be nested.
+
+By default, each iteration is kept as a group. Set
+`shrink_output_in_times_group=True` to flatten an iteration's result when it
+contains exactly one value:
+
+```python
+source = StringIO("3 10 20 30")
+format_input("int * [int]", source, shrink_output_in_times_group=True)
+# [3, 10, 20, 30]
+```
 
 ## Integer lists
 

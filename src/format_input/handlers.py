@@ -1,5 +1,21 @@
+import typing
 from collections import deque
 from .helpers import *
+
+def handle_times(d: str, q: deque[str], read_stream: typing.Callable, var: dict[typing.Any]) -> int:
+    match (d):
+        case "int" | "N":
+            ret = read_queue_or_stream(q, read_stream)
+            if not is_int(ret): raise ValueError(f"Expected an integer, got {ret}")
+            return int(ret)
+        case _:
+            try:
+                val = var[d]
+                if not is_int(val): raise ValueError(f"Expected an integer, got {val}")
+                return int(val)
+            except IndexError as exc:
+                raise IndexError(f"No value found for variable '{d}'") from exc
+
 
 def handle_extra(q: deque[str]) -> str:
     output = []

@@ -1,4 +1,10 @@
 import math
+import typing
+from collections import deque
+
+def read_queue_or_stream(q: deque[str], read_stream: typing.Callable) -> str:
+    if len(q) > 0: return q.popleft()
+    return read_stream()
 
 def not_empty(val: str):
     if val == "":
