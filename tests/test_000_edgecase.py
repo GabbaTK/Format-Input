@@ -122,6 +122,11 @@ class Test000Edgecase(unittest.TestCase):
         with self.assertRaises(TypeError):
             format_input("[count:int]", source, named_variables=True)
 
+    def test28(self):
+        source = io.StringIO("42")
+        with self.assertRaises(EOFError):
+            format_input("N*[int]", source)
+
 
 if __name__ == "__main__":
     unittest.main()

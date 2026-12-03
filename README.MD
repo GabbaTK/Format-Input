@@ -69,3 +69,7 @@ This project is available under the [MIT License](./LICENSE).
 ## AI disclosure
 
 No AI was used in the making of the code.
+
+> Disclaimer
+>
+> This is probably very bad code, I am not a professional. It works well enough. If you can fix it, feel free to do so, but for now, it's good enough.

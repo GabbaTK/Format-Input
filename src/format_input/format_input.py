@@ -9,21 +9,21 @@ NAME_PREFIX = r"(?<![a-z_:])[a-z_]+:"
 #RE_NEW_LINE = re.compile(r";(?![^[\]]*\])")
 RE_NEW_LINE = re.compile(r";(?![^\[\]]*(?:\[[^\[\]]*\][^\[\]]*)*\])")
 RE_LINE_MATCH = re.compile(
-    rf"{NAME_PREFIX}(?(DEFINE)(?P<named_inner>(?:[^\[\]]+|\[(?&named_inner)\])*))\[(?P<named_group>(?&named_inner))\]"                                                                #                                    g:[ ... ]
-    rf"|{NAME_PREFIX}(?(DEFINE)(?P<named_times_inner>(?:[^\[\]]+|\[(?&named_times_inner)\])*))(?P<number>int|N|[a-z_]+|\d+)\s*\*\s*\[(?P<named_times_group>(?&named_times_inner))\]"  #                                  g:N*[ ... ]
-    r"|(?(DEFINE)(?P<inner>(?:[^\[\]]+|\[(?&inner)\])*))(?<=\[)(?P<group>(?&inner))(?=\])"                                                                                            #                                      [ ... ]
-    r"|(?(DEFINE)(?P<times_inner>(?:[^\[\]]+|\[(?&times_inner)\])*))(?P<number>int|N|[a-z_]+|\d+)\s*\*\s*\[(?P<times_group>(?&times_inner))\]"                                        #                                    N*[ ... ]
-    rf"|{NAME_PREFIX}(?P<named_extra>\?)(?![\w?])"                                                                                                                                    #                              e:?
-    rf"|{NAME_PREFIX}(?P<named_type_greedy>str\*)(?![\w*])"                                                                                                                           #                     t:str*
-    rf"|{NAME_PREFIX}(?P<named_type_len_list>(?:int|float|str)\[[1-9]\d*\])(?![\w\[])"                                                                                                # n:int[5] f:float[7] t:str[1]
-    rf"|{NAME_PREFIX}(?P<named_type_list>(?:int|str|float)\[\])(?![\w\[])"                                                                                                            # n:int[]  f:float[]  t:str[]
-    rf"|{NAME_PREFIX}(?P<named_type>(?:int|str|float))\b"                                                                                                                             # n:int    f:float    t:str
-    r"|(?<!\w)(?P<discard>_)(?!\w)"                                                                                                                                                   #                                _
-    r"|(?<![\w:])(?P<extra>\?)(?![\w?])"                                                                                                                                              #                                ?
-    r"|\b(?P<type_greedy>str\*)(?![\w*])"                                                                                                                                             #                       str*
-    r"|\b(?P<type_len_list>(?:int|float|str)\[[1-9]\d*\])(?![\w\[])"                                                                                                                  #   int[5]   float[7]   str[1]
-    r"|\b(?P<type_list>(?:int|str|float)\[\])(?![\w\[])"                                                                                                                              #   int[]    float[]    str[]
-    r"|\b(?P<type>int|str|float)\b"                                                                                                                                                   #   int      float      str
+    rf"{NAME_PREFIX}(?(DEFINE)(?P<named_times_inner>(?:[^\[\]]+|\[(?&named_times_inner)\])*))(?P<number>int|N|[a-z_]+|(-?)\d+)\s*\*\s*\[(?P<named_times_group>(?&named_times_inner))\]"   #                                  g:N*[ ... ]
+    r"|(?(DEFINE)(?P<times_inner>(?:[^\[\]]+|\[(?&times_inner)\])*))(?P<number2>int|N|[a-z_]+|(-?)\d+)\s*\*\s*\[(?P<times_group>(?&times_inner))\]"                                       #                                    N*[ ... ]
+    rf"|{NAME_PREFIX}(?(DEFINE)(?P<named_inner>(?:[^\[\]]+|\[(?&named_inner)\])*))\[(?P<named_group>(?&named_inner))\]"                                                                   #                                    g:[ ... ]
+    r"|(?(DEFINE)(?P<inner>(?:[^\[\]]+|\[(?&inner)\])*))(?<=\[)(?P<group>(?&inner))(?=\])"                                                                                                #                                      [ ... ]
+    rf"|{NAME_PREFIX}(?P<named_extra>\?)(?![\w?])"                                                                                                                                        #                              e:?
+    rf"|{NAME_PREFIX}(?P<named_type_greedy>str\*)(?![\w*])"                                                                                                                               #                     t:str*
+    rf"|{NAME_PREFIX}(?P<named_type_len_list>(?:int|float|str)\[[1-9]\d*\])(?![\w\[])"                                                                                                    # n:int[5] f:float[7] t:str[1]
+    rf"|{NAME_PREFIX}(?P<named_type_list>(?:int|str|float)\[\])(?![\w\[])"                                                                                                                # n:int[]  f:float[]  t:str[]
+    rf"|{NAME_PREFIX}(?P<named_type>(?:int|str|float))\b"                                                                                                                                 # n:int    f:float    t:str
+    r"|(?<!\w)(?P<discard>_)(?!\w)"                                                                                                                                                       #                                _
+    r"|(?<![\w:])(?P<extra>\?)(?![\w?])"                                                                                                                                                  #                                ?
+    r"|\b(?P<type_greedy>str\*)(?![\w*])"                                                                                                                                                 #                       str*
+    r"|\b(?P<type_len_list>(?:int|float|str)\[[1-9]\d*\])(?![\w\[])"                                                                                                                      #   int[5]   float[7]   str[1]
+    r"|\b(?P<type_list>(?:int|str|float)\[\])(?![\w\[])"                                                                                                                                  #   int[]    float[]    str[]
+    r"|\b(?P<type>int|str|float)\b"                                                                                                                                                       #   int      float      str
 )
 
 
@@ -45,11 +45,13 @@ def format_input(spec: str, stream: typing.TextIO | None = None, named_variables
         if is_int(_times): num = int(_times)
         else:              num = handle_times(_times, inp_queue, lambda: readline(stream), variables)
 
+        if num < 0: raise ValueError(f"Times number has to be greater or equal to zero, got {num}")
+
         t_out = []
 
         if _times == "int": t_out.append(num)
         for _ in range(num):
-            ret = format_input(spec, stream, named_variables=named_variables, _input_queue=inp_queue, _single_line_do_not_clear_queue=True, _saved_vars=variables)
+            ret = format_input(spec, stream, named_variables=named_variables, shrink_output_in_times_group=shrink_output_in_times_group, _input_queue=inp_queue, _single_line_do_not_clear_queue=True, _saved_vars=variables)
             # Instead of each iteration being in its own list if this flag is set allow them all to be in a single list if it only outputs a single element
             if shrink_output_in_times_group and len(ret) == 1:
                 t_out.extend(ret)
@@ -72,7 +74,8 @@ def format_input(spec: str, stream: typing.TextIO | None = None, named_variables
 
             match (m.lastgroup):
                 case "discard":             inp_queue.popleft(); continue
-                case "times_group":         ret = format_input(m.group("times_group"), stream, named_variables=named_variables, shrink_output_in_times_group=shrink_output_in_times_group, _input_queue=inp_queue, _times=m.group("number"), _saved_vars=variables)
+                case "named_times_group":   ret = format_input(m.group("named_times_group"), stream, named_variables=named_variables, shrink_output_in_times_group=shrink_output_in_times_group, _input_queue=inp_queue, _times=m.group("number"), _saved_vars=variables)
+                case "times_group":         ret = format_input(m.group("times_group"), stream, named_variables=named_variables, shrink_output_in_times_group=shrink_output_in_times_group, _input_queue=inp_queue, _times=m.group("number2"), _saved_vars=variables)
                 case "named_group":         ret = format_input(dt[1:-1], stream, named_variables=named_variables, _input_queue=inp_queue, _single_line_do_not_clear_queue=True, _saved_vars=variables) # Regex currently also includes the brackets in the match which are excess, so remove them here [1:-1] or fix the regex
                 case "group":               ret = format_input(dt, stream, named_variables=named_variables, _input_queue=inp_queue, _single_line_do_not_clear_queue=True, _saved_vars=variables)
                 case "named_extra":         ret = handle_extra(inp_queue)

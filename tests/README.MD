@@ -33,3 +33,4 @@ Current file groups:
 - `test_h_times_group.py`: repeated groups using fixed or input-derived counts, nested groups, and line-separated fields.
 - `test_mix_abcd.py`: combinations of scalar, list, fixed-length, and greedy formats.
 - `test_000_edgecase.py`: errors and edge cases such as missing input, invalid conversions, and line endings.
+- `test_111_bug_hunting.py`: testing if bugs exist in the code. Edgecase tries weird inputs, bug tries looking at source and finding them.

@@ -226,8 +226,10 @@ format_input(
 
 ## Exceptions
 
+- **`ValueError`**: A repeated group's count is not an integer, or is negative. Counts read with `int` or `N` must contain an integer token; a named count must refer to an integer value. Repetition counts must be greater than or equal to zero.
 - **`EOFError`**: A scalar `int` or `float` conversion encounters an empty token, such as when its input line is blank. The parser raises this rather than attempting to convert an empty string. Invalid, non-empty numeric tokens do not raise this exception; they produce `None`.
 - **`IndexError`**: A scalar type (`int`, `float`, or `str`) tries to read a token after the current line's tokens have already been consumed. For example, `"int int"` with input `"42"` has no token for the second `int`. Numeric lists stop before non-matching tokens and may return fewer values than requested. `?` returns `""` when no tokens remain.
+- **`KeyError`**: A repeated group uses a variable as its repetition count, but that variable has not been defined earlier in the format (or its name is misspelled). Define the integer first, for example `"count:int ; count * [int]"`.
 - **`TypeError`**: `named_variables=True` is used with a format that includes an unnamed value. In dictionary mode, every parsed value must have a name.
 
 
