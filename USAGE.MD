@@ -173,6 +173,20 @@ format_input("count:int extra:?", source)
 # [42, ""]
 ```
 
+## Discarding a token
+
+Use `_` to consume and discard one token from the current input line. It adds
+nothing to the output, so it can be used between values you want to keep:
+
+```python
+source = StringIO("Ada Ben 36")
+format_input("str _ int", source)
+# ["Ada", 36]
+```
+
+`_` is also allowed when `named_variables=True`; it does not need a name because
+it produces no value.
+
 ## Named values
 
 Prefix a type or list type with a variable name and a colon. Without
