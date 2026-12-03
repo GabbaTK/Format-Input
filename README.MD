@@ -1,5 +1,5 @@
 # Format Input
-![PyPI Downloads](https://img.shields.io/pypi/dm/format-input) ![Test Count](https://img.shields.io/badge/tests-212-brightgreen)
+![PyPI Downloads](https://img.shields.io/pypi/dm/format-input) ![Test Count](https://img.shields.io/badge/tests-214-brightgreen) ![License](https://img.shields.io/badge/License-MIT-blue)
 
 `Format Input` is a small Python library for parsing console or text-stream input
 according to a compact format specification. Instead of repeatedly calling

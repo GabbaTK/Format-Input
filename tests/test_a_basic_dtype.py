@@ -5,6 +5,14 @@ from format_input import format_input
 
 
 class TestABasicDtype(unittest.TestCase):
+    def test_discard(self):
+        source = io.StringIO("ignored 42")
+        self.assertEqual(format_input("_ int", source), [42])
+
+    def test_discard_named_variables(self):
+        source = io.StringIO("ignored 42")
+        self.assertEqual(format_input("_ kept:int", source, named_variables=True), {"kept": 42})
+
     def test_single_int(self):
         source = io.StringIO("42")
         self.assertEqual(format_input("int", source), [42])
